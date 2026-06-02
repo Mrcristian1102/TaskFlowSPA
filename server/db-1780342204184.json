@@ -1,0 +1,46 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "name": "Carlos Ruiz",
+      "email": "admin@taskflow.com",
+      "password": "admin123",
+      "role": "ADMIN"
+    },
+    {
+      "id": 2,
+      "username": "ana",
+      "name": "Ana Torres",
+      "email": "ana@taskflow.com",
+      "password": "user123",
+      "role": "USER"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Revisar reuniones",
+      "description": "Preparar agenda para la semana",
+      "completed": false,
+      "userId": 2,
+      "createdAt": "2026-06-01T08:00:00Z"
+    },
+    {
+      "id": 2,
+      "title": "Deploy demo",
+      "description": "Subir build al servidor de staging",
+      "completed": false,
+      "userId": 1,
+      "createdAt": "2026-06-01T09:00:00Z"
+    },
+    {
+      "id": 3,
+      "title": "Escribir README",
+      "description": "Actualizar pasos de inicio y ayuda",
+      "completed": true,
+      "userId": 2,
+      "createdAt": "2026-05-30T12:00:00Z"
+    }
+  ]
+}

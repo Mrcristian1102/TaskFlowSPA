@@ -6,7 +6,9 @@ import { tasksPage, tasksInit } from "../views/tasks.js";
 import { profilePage, profileInit } from "../views/profile.js";
 import { adminPage, adminInit } from "../views/admin.js";
 import { notFoundPage } from "../views/notFound.js";
+import { taskFormPage, taskFormInit } from "../views/task-form.js";
 import { renderNav, attachNavActions } from "../components/nav.js";
+import { registerPage, registerInit } from "../views/register.js";
 
 const routes = {
   "/": { render: homePage, init: homeInit },
@@ -16,9 +18,11 @@ const routes = {
   "/tasks": { render: tasksPage, init: tasksInit },
   "/profile": { render: profilePage, init: profileInit },
   "/admin": { render: adminPage, init: adminInit },
+  "/tasks/form": { render: taskFormPage, init: taskFormInit },
+  "/register": { render: registerPage, init: registerInit },
 };
 
-const protectedRoutes = ["/dashboard", "/tasks", "/profile", "/admin"];
+const protectedRoutes = ["/dashboard", "/tasks", "/profile", "/admin", "/tasks/form"];
 const adminRoutes = ["/admin"];
 
 function getApp() {

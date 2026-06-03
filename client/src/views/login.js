@@ -9,24 +9,52 @@ export function loginPage() {
   }
 
   return `
-    <main class="mx-auto max-w-3xl px-6 py-14">
-      <section class="rounded-[2rem] bg-white p-8 shadow-xl shadow-slate-200 backdrop-blur">
-        <p class="text-sm font-semibold uppercase tracking-[0.3em] text-blue-600">Iniciar sesión</p>
-        <h1 class="mt-4 text-3xl font-black text-slate-900">Accede a tu cuenta</h1>
-        <form id="login-form" class="mt-8 space-y-5">
-          <div>
-            <label class="block text-sm font-semibold text-slate-700">Email</label>
-            <input id="email" type="email" required class="mt-2 w-full rounded-3xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100" />
+    <main class="grid min-h-screen lg:grid-cols-[1fr_0.95fr]">
+      <section class="flex items-center justify-center bg-gradient-to-b from-sky-50 via-white to-blue-100 px-6 py-10">
+        <div class="w-full max-w-xl rounded-[2rem] border border-blue-100 bg-white p-8 shadow-xl shadow-blue-100/70">
+          <div class="flex items-center justify-between">
+            <a data-link href="/home" class="text-xl font-black tracking-tight text-blue-900">TaskFlowSPA</a>
+            <a data-link href="/register" class="rounded-full border border-blue-200 px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50">Registrarse</a>
           </div>
-          <div>
-            <label class="block text-sm font-semibold text-slate-700">Contraseña</label>
-            <input id="password" type="password" required class="mt-2 w-full rounded-3xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100" />
+
+          <div class="mt-8">
+            <p class="text-sm font-semibold uppercase tracking-[0.3em] text-blue-600">Inicio de sesion</p>
+            <h1 class="mt-2 text-4xl font-black tracking-tight text-slate-900">Bienvenido de nuevo</h1>
+            <p class="mt-4 text-slate-600">Ingresa a tu espacio de trabajo y continua organizando tus tareas.</p>
           </div>
-          <div class="flex items-center justify-between gap-4">
-            <button type="submit" class="rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-500">Entrar</button>
-            <span id="login-error" class="text-sm font-semibold text-rose-600"></span>
-          </div>
-        </form>
+
+          <form id="login-form" class="mt-8 grid gap-5">
+            <div>
+              <label class="mb-2 block text-sm font-medium text-slate-700" for="email">Correo</label>
+              <input id="email" type="email" required placeholder="usuario@taskflow.com"
+                class="w-full rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:border-blue-400 focus:outline-none" />
+            </div>
+            <div>
+              <label class="mb-2 block text-sm font-medium text-slate-700" for="password">Contraseña</label>
+              <input id="password" type="password" required placeholder="Ingresa tu contraseña"
+                class="w-full rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:border-blue-400 focus:outline-none" />
+            </div>
+            <div class="flex flex-col gap-3">
+              <button type="submit"
+                class="inline-flex items-center justify-center rounded-2xl bg-blue-600 px-5 py-3 text-sm font-bold text-white hover:bg-blue-500">
+                Entrar al dashboard
+              </button>
+              <span id="login-error" class="text-sm font-semibold text-rose-600"></span>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="hidden bg-blue-600 p-10 text-white lg:flex lg:flex-col lg:justify-center">
+        <div class="mx-auto max-w-lg">
+          <p class="text-sm font-semibold uppercase tracking-[0.3em] text-blue-100">TaskFlowSPA</p>
+          <h2 class="mt-4 text-5xl font-black tracking-tight">Una experiencia limpia para aprender una primera SPA.</h2>
+          <ul class="mt-8 space-y-4 text-lg leading-8 text-blue-50">
+            <li>Autenticacion simplificada con localStorage.</li>
+            <li>Gestion de tareas con enfoque claro y visual.</li>
+            <li>Roles y permisos entendibles desde el primer recorrido.</li>
+          </ul>
+        </div>
       </section>
     </main>
   `;
@@ -45,7 +73,7 @@ export function loginInit() {
 
     if (!user) {
       if (error) {
-        error.textContent = "Usuario o contraseña incorrectos.";
+        error.textContent = "Correo o contraseña incorrectos.";
       }
       return;
     }

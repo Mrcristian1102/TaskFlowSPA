@@ -17,3 +17,27 @@ export async function toggleTaskCompletion(task) {
   });
   return response.json();
 }
+
+export async function createTask(task) {
+  const response = await fetch(`${BASE_URL}/tasks`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(task),
+  });
+  return response.json();
+}
+
+export async function updateTask(task) {
+  const response = await fetch(`${BASE_URL}/tasks/${task.id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(task),
+  });
+  return response.json();
+}
+
+export async function deleteTask(taskId) {
+  await fetch(`${BASE_URL}/tasks/${taskId}`, {
+    method: "DELETE",
+  });
+}

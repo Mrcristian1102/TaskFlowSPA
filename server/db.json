@@ -19,14 +19,6 @@
   ],
   "tasks": [
     {
-      "id": 1,
-      "title": "Revisar reuniones",
-      "description": "Preparar agenda para la semana",
-      "completed": false,
-      "userId": 2,
-      "createdAt": "2026-06-01T08:00:00Z"
-    },
-    {
       "id": 2,
       "title": "Deploy demo",
       "description": "Subir build al servidor de staging",

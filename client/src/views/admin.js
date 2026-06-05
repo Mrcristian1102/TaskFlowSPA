@@ -1,4 +1,4 @@
-import { getUsers } from "../services/userService.js";
+import { getUsers, updateUser } from "../services/userService.js";
 
 export function adminPage() {
   return `
@@ -56,11 +56,25 @@ export async function adminInit() {
             </div>
             <div class="flex gap-2">
               <span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-blue-700">${user.role}</span>
-              <button class="rounded-full border border-blue-200 px-3 py-1 text-xs font-semibold text-blue-700 hover:bg-white">Editar rol</button>
+              <button data-user-id="${user.id}" data-current-role="${user.role}" class="edit-role-btn rounded-full border border-blue-200 px-3 py-1 text-xs font-semibold text-blue-700 hover:bg-white">Editar rol</button>
             </div>
           </div>
         </div>
       `
     )
     .join("");
+
+  const editButtons = container.querySelectorAll(".edit-role-btn");
+  editButtons.forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const userId = btn.getAttribute("data-user-id");
+      const currentRole = btn.getAttribute("data-current-role");
+      const newRole = currentRole === "ADMIN" ? "USER" : "ADMIN";
+      
+      if (confirm(`¿Estás seguro de que quieres cambiar el rol a ${newRole}?`)) {
+        await updateUser(userId, { role: newRole });
+        await adminInit(); // Reload users
+      }
+    });
+  });
 }

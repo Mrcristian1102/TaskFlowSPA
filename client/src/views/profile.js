@@ -1,5 +1,6 @@
-import { logout } from "../services/authService.js";
+import { logout, setSession } from "../services/authService.js";
 import { navigateTo } from "../router/index.js";
+import { updateUser, deleteUser } from "../services/userService.js";
 
 export function profilePage(session) {
   return `
@@ -16,12 +17,12 @@ export function profilePage(session) {
             <form id="profile-form" class="grid gap-5">
               <div>
                 <label class="mb-2 block text-sm font-medium text-slate-700" for="profile-name">Nombre</label>
-                <input id="profile-name" type="text" value="${session?.name || ""}"
+                <input id="profile-name" type="text" value="${session?.name || ""}" required
                   class="w-full rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3 text-slate-900 focus:border-blue-400 focus:outline-none" />
               </div>
               <div>
                 <label class="mb-2 block text-sm font-medium text-slate-700" for="profile-email">Correo</label>
-                <input id="profile-email" type="email" value="${session?.email || ""}"
+                <input id="profile-email" type="email" value="${session?.email || ""}" required
                   class="w-full rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3 text-slate-900 focus:border-blue-400 focus:outline-none" />
               </div>
               <div>
@@ -48,12 +49,53 @@ export function profilePage(session) {
   `;
 }
 
-export function profileInit() {
-  const logoutButton = document.querySelector("#logout-button");
-  if (logoutButton) {
-    logoutButton.addEventListener("click", () => {
-      logout();
-      navigateTo("/login");
+export function profileInit(session) {
+  const form = document.querySelector("#profile-form");
+  const msgEl = document.querySelector("#profile-msg");
+  const deleteBtn = document.querySelector("#delete-account-btn");
+  
+  if (form) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.querySelector("#profile-name").value.trim();
+      const email = document.querySelector("#profile-email").value.trim();
+      const password = document.querySelector("#profile-password").value.trim();
+      
+      const dataToUpdate = { name, email };
+      if (password) dataToUpdate.password = password;
+
+      try {
+        const updatedUser = await updateUser(session.id, dataToUpdate);
+        setSession(updatedUser);
+        msgEl.textContent = "Perfil actualizado correctamente.";
+        msgEl.classList.remove("text-rose-600");
+        msgEl.classList.add("text-green-600");
+        
+        // Clean password input
+        document.querySelector("#profile-password").value = "";
+      } catch (err) {
+        msgEl.textContent = "Error al actualizar el perfil.";
+        msgEl.classList.add("text-rose-600");
+        msgEl.classList.remove("text-green-600");
+      }
+    });
+  }
+
+  if (deleteBtn) {
+    deleteBtn.addEventListener("click", async () => {
+      if (confirm("¿Estás seguro de que quieres eliminar tu cuenta? Esta acción no se puede deshacer.")) {
+        try {
+          await deleteUser(session.id);
+          logout();
+          navigateTo("/login");
+        } catch (err) {
+          if (msgEl) {
+            msgEl.textContent = "Error al eliminar la cuenta.";
+            msgEl.classList.add("text-rose-600");
+            msgEl.classList.remove("text-green-600");
+          }
+        }
+      }
     });
   }
 }
